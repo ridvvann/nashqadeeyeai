@@ -1,4 +1,4 @@
-# DesignForge — static site, no build step.
+# Nashqadeeye AI — static site, no build step.
 [build]
   publish = "."
   command = "echo 'Static site — nothing to build'"

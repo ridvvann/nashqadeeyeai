@@ -1,4 +1,6 @@
-# DesignForge 🎨
+# Nashqadeeye AI 🎨
+
+From *nashqadeeye*, Somali for "designer".
 
 A free, browser-based design editor inspired by modern design editors — built with plain HTML, CSS, and JavaScript. No build step, no sign-up, no watermarks.
 

@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   DesignForge — free browser design editor
+   Nashqadeeye AI — free browser design editor
    Plain HTML/CSS/JS. Elements live in design coordinates
    (full preset resolution); the artboard is CSS-scaled to fit.
    ============================================================ */
@@ -23,7 +23,7 @@ const GRADIENT_PRESETS = [
   ["#fef3c7","#fda4af",135],["#e0f2fe","#a5b4fc",135]
 ];
 
-const STORAGE_KEY = "designforge-design-v1";
+const STORAGE_KEY = "nashqadeeyeai-design-v1";
 let uidCounter = 1;
 const uid = () => "el" + (uidCounter++) + "_" + Date.now().toString(36);
 
@@ -574,7 +574,7 @@ async function exportPNG() {
   }
 
   const a = document.createElement("a");
-  a.download = `designforge-${state.preset}-${p.w}x${p.h}.png`;
+  a.download = `nashqadeeyeai-${state.preset}-${p.w}x${p.h}.png`;
   a.href = canvas.toDataURL("image/png");
   a.click();
   toast(`Exported PNG at ${p.w}×${p.h}.`);
