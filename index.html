@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignForge — Free Design Editor by Ridvvann Abdi</title>
+<meta name="description" content="DesignForge is a free browser-based design editor: templates, text, shapes, images, gradients and full-resolution PNG export. Built by Ridvvann Abdi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Cpath d='M28 72V28h18a22 22 0 0 1 0 44z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">D</div>
+    <div class="brand-text">
+      <strong>DesignForge</strong>
+      <span>Free design editor</span>
+    </div>
+  </div>
+
+  <div class="top-actions" role="toolbar" aria-label="Editor actions">
+    <button id="undoBtn" class="btn ghost" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↩ Undo</button>
+    <button id="redoBtn" class="btn ghost" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↪ Redo</button>
+    <span class="divider" aria-hidden="true"></span>
+    <button id="zoomOutBtn" class="btn ghost" type="button" aria-label="Zoom out">−</button>
+    <span id="zoomLabel" class="zoom-label" aria-live="polite">Fit</span>
+    <button id="zoomInBtn" class="btn ghost" type="button" aria-label="Zoom in">+</button>
+    <button id="zoomFitBtn" class="btn ghost" type="button">Fit</button>
+    <span class="divider" aria-hidden="true"></span>
+    <button id="saveBtn" class="btn ghost" type="button">Save</button>
+    <button id="loadBtn" class="btn ghost" type="button">Load</button>
+    <button id="clearBtn" class="btn ghost danger" type="button">Clear</button>
+    <button id="exportBtn" class="btn primary" type="button">⬇ Export PNG</button>
+  </div>
+</header>
+
+<main class="editor">
+  <!-- Left: creation tools -->
+  <aside class="panel left-panel" aria-label="Design tools">
+    <section class="tool-section">
+      <h2>Canvas size</h2>
+      <label class="sr-only" for="presetSelect">Canvas size preset</label>
+      <select id="presetSelect" class="select">
+        <option value="instagram">Instagram Post · 1080×1080</option>
+        <option value="story">Story · 1080×1920</option>
+        <option value="poster">Poster · 1240×1754</option>
+        <option value="thumbnail">YouTube Thumbnail · 1280×720</option>
+        <option value="presentation">Presentation · 1920×1080</option>
+      </select>
+      <p class="hint" id="presetHint">Exports at full 1080×1080 resolution.</p>
+    </section>
+
+    <section class="tool-section">
+      <h2>Templates</h2>
+      <div id="templateGrid" class="template-grid"></div>
+      <p class="hint">Templates load fully editable elements — click anything to change it.</p>
+    </section>
+
+    <section class="tool-section">
+      <h2>Add elements</h2>
+      <button id="addHeadingBtn" class="btn block" type="button">T&nbsp; Add heading</button>
+      <button id="addTextBtn" class="btn block" type="button">T&nbsp; Add body text</button>
+      <div class="shape-grid" role="group" aria-label="Add shape">
+        <button class="btn shape-btn" type="button" data-shape="rect" aria-label="Add rectangle"><span class="shape-icon rect"></span>Rect</button>
+        <button class="btn shape-btn" type="button" data-shape="circle" aria-label="Add circle"><span class="shape-icon circle"></span>Circle</button>
+        <button class="btn shape-btn" type="button" data-shape="triangle" aria-label="Add triangle"><span class="shape-icon triangle"></span>Triangle</button>
+        <button class="btn shape-btn" type="button" data-shape="star" aria-label="Add star"><span class="shape-icon star">★</span>Star</button>
+        <button class="btn shape-btn" type="button" data-shape="line" aria-label="Add line"><span class="shape-icon line"></span>Line</button>
+      </div>
+      <label class="btn block upload-label" for="imageUpload">🖼 Upload image</label>
+      <input id="imageUpload" type="file" accept="image/*" class="sr-only" aria-label="Upload image">
+    </section>
+
+    <section class="tool-section">
+      <h2>Background</h2>
+      <div id="bgSwatches" class="swatch-row" role="group" aria-label="Background color presets"></div>
+      <div class="field-row">
+        <label for="bgColor1">Color 1</label>
+        <input id="bgColor1" type="color" value="#1e1b4b">
+      </div>
+      <div class="field-row">
+        <label for="bgColor2">Color 2</label>
+        <input id="bgColor2" type="color" value="#7c3aed">
+      </div>
+      <div class="field-row">
+        <label for="bgAngle">Gradient angle</label>
+        <input id="bgAngle" type="range" min="0" max="360" value="135">
+        <span id="bgAngleVal" class="val">135°</span>
+      </div>
+      <div class="btn-row">
+        <button id="bgSolidBtn" class="btn" type="button">Apply solid</button>
+        <button id="bgGradientBtn" class="btn" type="button">Apply gradient</button>
+      </div>
+      <div id="gradientPresets" class="gradient-row" role="group" aria-label="Gradient presets"></div>
+    </section>
+
+    <footer class="panel-footer">
+      Built by <strong>Ridvvann Abdi</strong><br>
+      Full-Stack Web Developer &amp; Certified AI Engineer<br>
+      <a href="https://portfolio.geessitech.xyz/" target="_blank" rel="noopener">portfolio.geessitech.xyz</a>
+    </footer>
+  </aside>
+
+  <!-- Center: stage -->
+  <section class="stage-wrap" aria-label="Design canvas">
+    <div id="stageScroll" class="stage-scroll">
+      <div id="stagePad" class="stage-pad">
+        <div id="artboardScaler" class="artboard-scaler">
+          <div id="artboard" class="artboard" aria-label="Artboard. Click an element to select it, drag to move."></div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-status">
+      <span id="statusText" aria-live="polite">Pick a template or add an element to start.</span>
+      <span class="keys-hint">Del deletes · Ctrl+Z undo · Ctrl+D duplicate</span>
+    </div>
+  </section>
+
+  <!-- Right: properties -->
+  <aside class="panel right-panel" aria-label="Element properties">
+    <h2 class="panel-title">Properties</h2>
+    <p id="noSelection" class="hint">Select an element on the canvas to edit its color, size, rotation and layer order.</p>
+
+    <div id="propsBody" hidden>
+      <p class="selected-name" id="selectedName">Element</p>
+
+      <div id="textProps">
+        <label class="field-label" for="textContent">Text</label>
+        <textarea id="textContent" rows="3" aria-label="Text content"></textarea>
+
+        <label class="field-label" for="fontFamily">Font</label>
+        <select id="fontFamily" class="select">
+          <option value="Arial, Helvetica, sans-serif">Arial</option>
+          <option value="'Trebuchet MS', Verdana, sans-serif">Trebuchet MS</option>
+          <option value="Verdana, Geneva, sans-serif">Verdana</option>
+          <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+          <option value="'Times New Roman', Times, serif">Times New Roman</option>
+          <option value="Impact, 'Arial Black', sans-serif">Impact</option>
+          <option value="'Courier New', Courier, monospace">Courier New</option>
+        </select>
+
+        <div class="field-row">
+          <label for="fontSize">Font size</label>
+          <input id="fontSize" type="range" min="10" max="300" value="64">
+          <span id="fontSizeVal" class="val">64</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Text style">
+          <button id="boldBtn" class="btn toggle" type="button" aria-pressed="false"><strong>B</strong></button>
+          <button id="italicBtn" class="btn toggle" type="button" aria-pressed="false"><em>I</em></button>
+          <button class="btn toggle align-btn" type="button" data-align="left" aria-label="Align left">⬅</button>
+          <button class="btn toggle align-btn" type="button" data-align="center" aria-label="Align center">↔</button>
+          <button class="btn toggle align-btn" type="button" data-align="right" aria-label="Align right">➡</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="fillColor" id="fillLabel">Fill color</label>
+        <input id="fillColor" type="color" value="#ffffff">
+      </div>
+      <div id="fillSwatches" class="swatch-row" role="group" aria-label="Color presets"></div>
+
+      <div class="field-row">
+        <label for="opacityRange">Opacity</label>
+        <input id="opacityRange" type="range" min="5" max="100" value="100">
+        <span id="opacityVal" class="val">100%</span>
+      </div>
+
+      <div class="field-row">
+        <label for="rotationRange">Rotation</label>
+        <input id="rotationRange" type="range" min="-180" max="180" value="0">
+        <span id="rotationVal" class="val">0°</span>
+      </div>
+
+      <div class="field-grid">
+        <div>
+          <label class="field-label" for="elWidth">Width</label>
+          <input id="elWidth" type="number" min="10" step="1">
+        </div>
+        <div>
+          <label class="field-label" for="elHeight">Height</label>
+          <input id="elHeight" type="number" min="4" step="1">
+        </div>
+      </div>
+
+      <h3 class="sub-title">Arrange</h3>
+      <div class="btn-row wrap">
+        <button id="forwardBtn" class="btn" type="button">Bring forward</button>
+        <button id="backwardBtn" class="btn" type="button">Send backward</button>
+        <button id="duplicateBtn" class="btn" type="button">Duplicate</button>
+        <button id="deleteBtn" class="btn danger" type="button">Delete</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

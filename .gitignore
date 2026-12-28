@@ -1,0 +1,12 @@
+# Dependencies / tooling (none required, kept for safety)
+node_modules/
+.netlify/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
